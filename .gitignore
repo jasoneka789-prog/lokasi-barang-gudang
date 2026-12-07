@@ -1,0 +1,50 @@
+# ===== Konfigurasi & kredensial (JANGAN di-commit) =====
+config/database.php
+config/app.local.php
+.env
+.env.*
+!.env.example
+
+# ===== Dependency (jika nanti pakai Composer) =====
+/vendor/
+composer.phar
+
+# ===== Upload & file hasil generate =====
+/uploads/*
+!/uploads/.gitkeep
+/exports/*
+!/exports/.gitkeep
+
+# ===== Log & cache =====
+/logs/*
+!/logs/.gitkeep
+*.log
+error_log
+php_errors.log
+/cache/
+/tmp/
+
+# ===== Database dump lokal =====
+*.sql.bak
+*.sqlite
+*.sqlite3
+/database/backup/
+# schema.sql TETAP di-commit (struktur tabel dipakai bersama)
+
+# ===== Editor / IDE =====
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Lokal XAMPP / Laragon =====
+*.pid
+*.lock
+!composer.lock

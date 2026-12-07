@@ -1,0 +1,2 @@
+-- Struktur database (dipegang Lead)
+-- TODO: users, barang, rak, penempatan, transaksi (lihat README.md)
