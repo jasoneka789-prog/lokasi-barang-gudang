@@ -190,3 +190,27 @@ function render_pagination(int $page, int $pages): void
     }
     echo '</nav>';
 }
+
+/**
+ * Kotak "Cara pakai" di atas halaman, untuk karyawan baru.
+ * $langkah: daftar langkah singkat. Bisa disembunyikan; pilihan diingat di browser.
+ */
+function render_cara_pakai(string $id, array $langkah, string $judul = 'Cara pakai halaman ini'): void
+{
+    echo '<details class="cara-pakai" open data-cara-pakai="' . e($id) . '">';
+    echo '<summary>' . e($judul) . '</summary><ol>';
+    foreach ($langkah as $l) {
+        echo '<li>' . e($l) . '</li>';
+    }
+    echo '</ol><p class="cara-pakai-foot"><a href="panduan.php">Lihat panduan lengkap</a>'
+        . ' · <button type="button" class="link-btn" data-cara-pakai-tutup>Sudah paham, sembunyikan</button></p>';
+    echo '</details>';
+}
+
+/** Arti kode rak untuk orang awam: "A-02-3" -> "Zona A, baris 02, level 3 (rak ke-3 dari bawah)" */
+function jelaskan_rak(string $zona, string $baris, string $level): string
+{
+    $lv = (int)$level;
+    $posisi = $lv === 1 ? 'paling bawah' : 'susun ke-' . $lv . ' dari bawah';
+    return 'Zona ' . $zona . ', baris ' . $baris . ', level ' . $level . ' (' . $posisi . ')';
+}

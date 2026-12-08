@@ -247,9 +247,25 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.88em; backgr
 }
 .pagination a.is-active { background: var(--blue); border-color: var(--blue); color: var(--white); font-weight: 600; }
 
+/* ---------- Kotak "Cara pakai" (karyawan baru) ---------- */
+.cara-pakai {
+  background: var(--blue-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.cara-pakai summary { cursor: pointer; font-weight: 700; color: var(--blue-dark); }
+.cara-pakai ol { margin: 10px 0 6px; padding-left: 22px; }
+.cara-pakai li { margin-bottom: 4px; }
+.cara-pakai-foot { margin: 6px 0 0; font-size: 0.88rem; }
+.cara-pakai-foot a { color: var(--blue-dark); }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+
 /* ---------- Cetak (Laporan) ---------- */
 @media print {
-  .sidebar, .topbar, .sidebar-backdrop, .no-print, .toolbar, .pagination { display: none !important; }
+  .sidebar, .topbar, .sidebar-backdrop, .no-print, .toolbar, .pagination, .cara-pakai { display: none !important; }
   body.app { background: #fff; }
   body.app > main { margin: 0; }
   .card { box-shadow: none; break-inside: avoid; }

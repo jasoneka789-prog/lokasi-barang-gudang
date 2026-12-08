@@ -3,6 +3,7 @@
 // Setiap menu: [file, label, role yang boleh melihat]
 $menu = [
     ['dashboard.php',     'Dashboard',          ['admin', 'staf', 'atasan']],
+    ['panduan.php',       'Panduan Pemakaian',  ['admin', 'staf', 'atasan']],
     ['cari_barang.php',   'Cari Barang',        ['admin', 'staf', 'atasan']],
     ['scan_barcode.php',  'Scan Barcode',       ['admin', 'staf', 'atasan']],
     ['barang_masuk.php',  'Barang Masuk',       ['admin', 'staf']],

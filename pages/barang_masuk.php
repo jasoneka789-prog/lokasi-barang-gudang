@@ -116,6 +116,14 @@ require_once __DIR__ . '/../includes/sidebar.php';
 
   <?php render_flash(); ?>
 
+  <?php render_cara_pakai('masuk', [
+      'Scan barcode barang yang datang, atau pilih dari daftar Barang.',
+      'Isi jumlah. Berat terisi otomatis, ubah kalau hasil timbangan berbeda.',
+      'Pilih rak tempat barang akan disimpan.',
+      'Tulis nomor surat jalan atau nama supplier, lalu tekan Simpan.',
+      'Letakkan barang di rak yang tadi dipilih.',
+    ]); ?>
+
   <div class="grid-form">
     <section class="card">
       <h2>Catat barang masuk</h2>

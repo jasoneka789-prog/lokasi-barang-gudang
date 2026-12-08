@@ -87,6 +87,13 @@ require_once __DIR__ . '/../includes/sidebar.php';
     <p class="cari-subtitle">Ketik nama barang atau scan/masukkan kode barcode untuk melihat lokasi rak.</p>
   </header>
 
+  <?php render_cara_pakai('cari', [
+      'Ketik nama barang atau kode barcode di kotak pencarian. Hasil muncul sendiri saat mengetik.',
+      'Lihat kolom Lokasi Rak. Contoh A-01-2 = zona A, baris 01, level 2 (susun ke-2 dari bawah).',
+      'Jumlah Stok menunjukkan isi barang di rak tersebut. Barang yang ada di 2 rak muncul 2 baris.',
+      'Mau mengambil? Catat lewat menu Barang Keluar.',
+    ]); ?>
+
   <section class="cari-search-box" aria-label="Pencarian barang">
     <form id="search-form" class="cari-form" method="get" action="cari_barang.php" autocomplete="off">
       <label for="search-input" class="sr-only">Nama barang atau kode barcode</label>

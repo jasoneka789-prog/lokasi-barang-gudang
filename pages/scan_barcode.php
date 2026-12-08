@@ -37,6 +37,13 @@ require_once __DIR__ . '/../includes/sidebar.php';
     </div>
   </header>
 
+  <?php render_cara_pakai('scan', [
+      'Klik kotak di bawah, lalu arahkan scanner ke barcode barang. Bisa juga ketik kodenya lalu tekan Enter.',
+      'Di HP, tekan Pakai kamera lalu arahkan kamera ke barcode.',
+      'Hasilnya: nama barang, stok, dan semua rak tempat barang disimpan.',
+      'Tekan Ambil di rak yang dituju untuk langsung mencatat barang keluar.',
+    ]); ?>
+
   <section class="card">
     <form method="get" id="scan-form" class="scan-form" autocomplete="off">
       <label for="kode" class="sr-only">Kode barcode</label>
@@ -84,7 +91,7 @@ require_once __DIR__ . '/../includes/sidebar.php';
             <li>
               <span class="rak-kode"><?= e($l['kode_rak']) ?></span>
               <div class="lokasi-detail">
-                <div>Zona <?= e($l['zona']) ?>, baris <?= e($l['baris']) ?>, level <?= e($l['level']) ?></div>
+                <div><?= e(jelaskan_rak($l['zona'], $l['baris'], $l['level'])) ?></div>
                 <div class="small muted">Isi <?= angka($l['jumlah']) ?> <?= e($barang['satuan']) ?><?= $l['keterangan'] ? ' · ' . e($l['keterangan']) : '' ?></div>
               </div>
               <?php if ($bolehTransaksi): ?>

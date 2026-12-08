@@ -15,3 +15,23 @@
 }
 .activity li:last-child { border-bottom: 0; }
 .activity .badge { text-align: center; }
+
+.section-title { font-size: 1.05rem; margin: 6px 0 10px; }
+.welcome { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.welcome a { color: inherit; font-weight: 600; }
+.welcome .link-btn { margin-left: auto; color: var(--blue-dark); }
+
+.pintas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.pintas-item {
+  display: grid; gap: 4px;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none; color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pintas-item:hover, .pintas-item:focus-visible { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); outline: none; }
+.pintas-judul { font-weight: 700; font-size: 1.05rem; color: var(--blue-dark); }
+.pintas-ket { font-size: 0.88rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .pintas-item { transition: none; } }
