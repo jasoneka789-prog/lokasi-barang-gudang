@@ -1,1 +1,17 @@
 /* Style khusus page: Dashboard */
+.quick-search { padding: 16px 18px; }
+.quick-search-label { display: block; font-weight: 600; margin-bottom: 8px; }
+.quick-search-row { display: flex; gap: 10px; }
+.quick-search-row .input { flex: 1; }
+
+.activity { list-style: none; margin: 0; padding: 0; }
+.activity li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.activity li:last-child { border-bottom: 0; }
+.activity .badge { text-align: center; }
