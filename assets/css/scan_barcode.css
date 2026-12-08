@@ -1,5 +1,4 @@
 /* Style khusus page: Scan Barcode */
-.scan-page { max-width: 760px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .scan-form { display: flex; flex-wrap: wrap; gap: 10px; }
 .scan-input { flex: 1 1 260px; font-size: 1.15rem; letter-spacing: 0.04em; }

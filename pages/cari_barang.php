@@ -16,6 +16,7 @@ function cariBarang(PDO $pdo, string $keyword): array
             b.id,
             b.nama_barang,
             b.kode_barcode,
+            b.satuan,
             CASE WHEN p.id IS NULL THEN b.stok ELSE p.jumlah END AS stok, -- jumlah di rak tsb
             r.zona,
             r.baris,
@@ -32,10 +33,12 @@ function cariBarang(PDO $pdo, string $keyword): array
         $sql .= "
             WHERE b.nama_barang LIKE :kw_nama ESCAPE '!'
                OR b.kode_barcode LIKE :kw_barcode ESCAPE '!'
+               OR r.kode_rak LIKE :kw_rak ESCAPE '!'
         ";
         $params = [
             ':kw_nama' => $like,
             ':kw_barcode' => $like,
+            ':kw_rak' => $like,
         ];
     }
 
@@ -45,6 +48,46 @@ function cariBarang(PDO $pdo, string $keyword): array
     $stmt->execute($params);
 
     return $stmt->fetchAll();
+}
+
+/**
+ * Ambil gambaran peta zona (A, B, C, ...) beserta rak dan isi barangnya.
+ *
+ * @return array<string, array<string, array<string, mixed>>>
+ */
+function petaGudang(PDO $pdo): array
+{
+    $rows = $pdo->query(
+        'SELECT r.kode_rak, r.zona, r.baris, r.level, r.keterangan,
+                b.nama_barang, b.satuan, p.jumlah
+         FROM rak r
+         LEFT JOIN penempatan p ON p.rak_id = r.id AND p.jumlah > 0
+         LEFT JOIN barang b ON b.id = p.barang_id
+         ORDER BY r.zona ASC, r.baris ASC, r.level ASC, b.nama_barang ASC'
+    )->fetchAll();
+
+    $zones = [];
+    foreach ($rows as $row) {
+        $z = (string)$row['zona'];
+        $kode = (string)$row['kode_rak'];
+        if (!isset($zones[$z][$kode])) {
+            $zones[$z][$kode] = [
+                'kode_rak'   => $kode,
+                'baris'      => $row['baris'],
+                'level'      => $row['level'],
+                'keterangan' => $row['keterangan'],
+                'items'      => [],
+            ];
+        }
+        if ($row['nama_barang'] !== null) {
+            $zones[$z][$kode]['items'][] = [
+                'nama'   => $row['nama_barang'],
+                'jumlah' => (int)$row['jumlah'],
+                'satuan' => $row['satuan'],
+            ];
+        }
+    }
+    return $zones;
 }
 
 $keyword = trim((string)($_GET['q'] ?? ''));
@@ -68,11 +111,22 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 }
 
 $items = [];
+$zones = [];
 $db_error = '';
 try {
     $items = cariBarang($pdo, $keyword);
+    $zones = petaGudang($pdo);
 } catch (PDOException $ex) {
     $db_error = 'Gagal memuat data barang.';
+}
+
+$matchedRacks = [];
+if ($keyword !== '') {
+    foreach ($items as $it) {
+        if ($it['zona'] !== null && $it['baris'] !== null && $it['level'] !== null) {
+            $matchedRacks[$it['zona'] . '-' . $it['baris'] . '-' . $it['level']] = true;
+        }
+    }
 }
 
 $page_title = 'Cari Barang';
@@ -127,6 +181,57 @@ require_once __DIR__ . '/../includes/sidebar.php';
     <div class="cari-alert" role="alert"><?= e($db_error) ?></div>
   <?php endif; ?>
 
+  <?php if (!empty($zones)): ?>
+    <section class="zona-map" aria-label="Peta lokasi rak gudang">
+      <div class="zona-map-head">
+        <div>
+          <h2>Peta Lokasi Gudang (Zona <?= e(implode(', ', array_keys($zones))) ?>)</h2>
+          <p class="small muted">Gambaran letak barang di tiap zona dan rak. Klik nama barang untuk menyorot lokasinya.</p>
+        </div>
+      </div>
+      <div class="zona-grid">
+        <?php foreach ($zones as $zona => $raks): ?>
+          <div class="zona-card zona--<?= e(strtoupper($zona)) ?>">
+            <div class="zona-card-head">
+              <span class="zona-title">Zona <?= e($zona) ?></span>
+              <span class="badge badge-gray"><?= count($raks) ?> rak</span>
+            </div>
+            <div class="rak-list">
+              <?php foreach ($raks as $rak): ?>
+                <?php
+                  $isMatch = $keyword !== '' && isset($matchedRacks[$rak['kode_rak']]);
+                  $isDim   = $keyword !== '' && !$isMatch;
+                  $rakCls  = 'rak-box' . ($isMatch ? ' is-match' : '') . ($isDim ? ' is-dim' : '');
+                ?>
+                <div class="<?= $rakCls ?>" data-rak="<?= e($rak['kode_rak']) ?>">
+                  <div class="rak-box-head">
+                    <span class="rak-kode-pill"><?= e($rak['kode_rak']) ?></span>
+                    <span class="rak-pos">Baris <?= e($rak['baris']) ?> · Lv <?= e($rak['level']) ?></span>
+                  </div>
+                  <?php if (!empty($rak['keterangan'])): ?>
+                    <div class="rak-ket"><?= e($rak['keterangan']) ?></div>
+                  <?php endif; ?>
+                  <div class="rak-items">
+                    <?php if (empty($rak['items'])): ?>
+                      <span class="rak-kosong">Rak kosong</span>
+                    <?php else: ?>
+                      <?php foreach ($rak['items'] as $ri): ?>
+                        <button type="button" class="rak-item-pill" data-item="<?= e($ri['nama']) ?>">
+                          <span><?= e($ri['nama']) ?></span>
+                          <strong><?= e((string)$ri['jumlah']) ?> <?= e($ri['satuan']) ?></strong>
+                        </button>
+                      <?php endforeach; ?>
+                    <?php endif; ?>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </section>
+  <?php endif; ?>
+
   <section class="cari-results" aria-label="Hasil pencarian">
     <div class="cari-table-wrap">
       <table class="cari-table">
@@ -168,7 +273,7 @@ require_once __DIR__ . '/../includes/sidebar.php';
                 </td>
                 <td data-label="Jumlah Stok" class="cell-stok">
                   <span class="stok-badge<?= $stok <= 0 ? ' is-empty' : '' ?>">
-                    <?= e((string)$stok) ?>
+                    <?= e((string)$stok) ?><?= !empty($item['satuan']) ? ' ' . e($item['satuan']) : '' ?>
                   </span>
                 </td>
               </tr>

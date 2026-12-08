@@ -68,6 +68,7 @@
     if (!Array.isArray(items) || items.length === 0) {
       renderEmptyRow('Barang tidak ditemukan');
       setStatus('0 data ditemukan', false);
+      highlightMap([], searchInput.value.trim());
       return;
     }
 
@@ -96,7 +97,7 @@
       const stokValue = Number(item.stok ?? 0);
       const stokBadge = document.createElement('span');
       stokBadge.className = stokValue <= 0 ? 'stok-badge is-empty' : 'stok-badge';
-      stokBadge.textContent = String(stokValue);
+      stokBadge.textContent = item.satuan ? `${stokValue} ${item.satuan}` : String(stokValue);
       tdStok.appendChild(stokBadge);
 
       tr.appendChild(tdNama);
@@ -109,7 +110,43 @@
     resultsBody.innerHTML = '';
     resultsBody.appendChild(fragment);
     setStatus(`Menampilkan ${items.length} data`, false);
+    highlightMap(items, searchInput.value.trim());
   }
+
+  function highlightMap(items, keyword) {
+    const boxes = document.querySelectorAll('.rak-box[data-rak]');
+    if (!boxes.length) return;
+
+    if (!keyword) {
+      boxes.forEach((box) => {
+        box.classList.remove('is-match', 'is-dim');
+      });
+      return;
+    }
+
+    const matched = new Set();
+    if (Array.isArray(items)) {
+      items.forEach((it) => {
+        if (it.zona && it.baris && it.level) {
+          matched.add(`${it.zona}-${it.baris}-${it.level}`);
+        }
+      });
+    }
+
+    boxes.forEach((box) => {
+      const isMatch = matched.has(box.dataset.rak);
+      box.classList.toggle('is-match', isMatch);
+      box.classList.toggle('is-dim', !isMatch);
+    });
+  }
+
+  document.querySelectorAll('.rak-item-pill[data-item]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      searchInput.value = btn.dataset.item || '';
+      toggleClearButton();
+      fetchResults(searchInput.value.trim());
+    });
+  });
 
   async function fetchResults(keyword) {
     if (activeController) {

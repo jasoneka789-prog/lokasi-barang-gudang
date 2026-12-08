@@ -18,10 +18,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ev.key === 'Escape') setOpen(false);
   });
 
-  // Kotak "Cara pakai": ingat kalau sudah disembunyikan (per halaman, per browser)
+  // Kotak "Cara pakai": default tertutup agar halaman ringkas; ingat pilihan buka/tutup
   document.querySelectorAll('details[data-cara-pakai]').forEach((box) => {
     const key = 'cara-pakai-' + box.dataset.caraPakai;
-    try { if (localStorage.getItem(key) === 'tutup') box.open = false; } catch (e) { /* storage tidak tersedia */ }
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'buka') box.open = true;
+      else if (saved === 'tutup') box.open = false;
+    } catch (e) { /* storage tidak tersedia */ }
     box.addEventListener('toggle', () => {
       try { localStorage.setItem(key, box.open ? 'buka' : 'tutup'); } catch (e) { /* abaikan */ }
     });

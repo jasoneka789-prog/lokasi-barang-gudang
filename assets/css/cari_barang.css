@@ -27,9 +27,7 @@ body {
 }
 
 .cari-page {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 24px 16px 40px;
+  padding: 28px 32px 52px;
 }
 
 .cari-header {
@@ -286,7 +284,7 @@ body {
 /* Tampilan mobile-friendly: ubah baris tabel menjadi kartu */
 @media (max-width: 640px) {
   .cari-page {
-    padding: 16px 12px 28px;
+    padding: 18px 14px 40px;
   }
 
   .cari-header h1 {
@@ -372,4 +370,166 @@ body {
   .cari-table tbody td.cari-empty::before {
     content: none;
   }
+}
+
+/* ---------- Peta Lokasi Gudang (Zona A, B, C) ---------- */
+.zona-map {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 16px rgba(15, 23, 42, 0.04);
+}
+
+.zona-map-head {
+  margin-bottom: 14px;
+}
+
+.zona-map-head h2 {
+  margin: 0 0 3px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.zona-map-head p {
+  margin: 0;
+}
+
+.zona-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.zona-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #2563eb;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zona--A { border-top-color: #2563eb; }
+.zona--B { border-top-color: #16a34a; }
+.zona--C { border-top-color: #d97706; }
+
+.zona-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.zona-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.rak-list {
+  display: grid;
+  gap: 9px;
+}
+
+.rak-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.rak-box.is-match {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.rak-box.is-dim {
+  opacity: 0.45;
+}
+
+.rak-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.rak-kode-pill {
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.zona--B .rak-kode-pill {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+.zona--C .rak-kode-pill {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.rak-pos {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.rak-ket {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.rak-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rak-item-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.rak-item-pill:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.rak-item-pill strong {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.rak-kosong {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-style: italic;
 }

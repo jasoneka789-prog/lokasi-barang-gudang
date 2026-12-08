@@ -197,7 +197,7 @@ function render_pagination(int $page, int $pages): void
  */
 function render_cara_pakai(string $id, array $langkah, string $judul = 'Cara pakai halaman ini'): void
 {
-    echo '<details class="cara-pakai" open data-cara-pakai="' . e($id) . '">';
+    echo '<details class="cara-pakai" data-cara-pakai="' . e($id) . '">';
     echo '<summary>' . e($judul) . '</summary><ol>';
     foreach ($langkah as $l) {
         echo '<li>' . e($l) . '</li>';
