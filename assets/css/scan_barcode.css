@@ -1,21 +1,296 @@
 /* Style khusus page: Scan Barcode */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.scan-form { display: flex; flex-wrap: wrap; gap: 10px; }
-.scan-input { flex: 1 1 260px; font-size: 1.15rem; letter-spacing: 0.04em; }
-.kamera-wrap { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
-#kamera { width: 100%; max-width: 420px; border-radius: 10px; overflow: hidden; background: #000; }
-
-.hasil-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
-.hasil-head h2 { margin: 0 0 4px; font-size: 1.3rem; }
-.hasil-head p { margin: 0; }
-.hasil-stok { text-align: right; }
-.lokasi-title { font-size: 0.95rem; margin: 6px 0 8px; color: var(--ink-2); }
-.lokasi-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
-.lokasi-list li {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
-  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
+
+.scan-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.scan-input {
+  flex: 1 1 260px;
+  font-size: 1.08rem;
+  letter-spacing: 0.03em;
+}
+
+.scan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.kamera-wrap {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding: 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.kamera-box {
+  width: 100%;
+  max-width: 420px;
+  min-height: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.kamera-box video {
+  border-radius: 10px;
+}
+
+#kamera-status {
+  margin: 0;
+  text-align: center;
+}
+
+/* ---------- Kartu hasil ---------- */
+.scan-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.hasil-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hasil-info {
+  min-width: 0;
+}
+
+.hasil-head h2 {
+  margin: 0 0 6px;
+  font-size: 1.32rem;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.hasil-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hasil-stok {
+  text-align: right;
+  flex: none;
+}
+
+.lokasi-title {
+  font-size: 0.94rem;
+  margin: 4px 0 10px;
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.lokasi-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lokasi-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
 .rak-kode {
-  font-family: ui-monospace, Consolas, monospace; font-size: 1.35rem; font-weight: 700;
-  background: var(--blue-soft); color: var(--blue-dark); padding: 6px 12px; border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  border: 1px solid #bfdbfe;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.lokasi-detail {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lokasi-koordinat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+/* ---------- Riwayat 5 scan terakhir ---------- */
+.riwayat-card .card-head p {
+  margin: 2px 0 0;
+}
+
+.riwayat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.riwayat-empty {
+  padding: 8px 0;
+}
+
+.riwayat-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.riwayat-btn:hover {
+  border-color: #93c5fd;
+  background: var(--blue-soft);
+}
+
+.riwayat-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.riwayat-main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.riwayat-nama {
+  font-weight: 600;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.riwayat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.riwayat-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+}
+
+/* ---------- Responsif di HP ---------- */
+@media (max-width: 640px) {
+  .scan-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .scan-input {
+    flex: none;
+    width: 100%;
+  }
+
+  .scan-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scan-actions #btn-cari {
+    grid-column: 1 / -1;
+  }
+
+  .hasil-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hasil-stok {
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .lokasi-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .rak-kode {
+    justify-self: start;
+  }
+
+  .lokasi-item .btn {
+    width: 100%;
+  }
+
+  .hasil .btn-group {
+    flex-direction: column;
+  }
+
+  .hasil .btn-group .btn {
+    width: 100%;
+  }
+
+  .riwayat-btn {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .riwayat-side {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
 }
