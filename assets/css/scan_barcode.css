@@ -1,1 +1,22 @@
 /* Style khusus page: Scan Barcode */
+.scan-page { max-width: 760px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.scan-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.scan-input { flex: 1 1 260px; font-size: 1.15rem; letter-spacing: 0.04em; }
+.kamera-wrap { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
+#kamera { width: 100%; max-width: 420px; border-radius: 10px; overflow: hidden; background: #000; }
+
+.hasil-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+.hasil-head h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.hasil-head p { margin: 0; }
+.hasil-stok { text-align: right; }
+.lokasi-title { font-size: 0.95rem; margin: 6px 0 8px; color: var(--ink-2); }
+.lokasi-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.lokasi-list li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+}
+.rak-kode {
+  font-family: ui-monospace, Consolas, monospace; font-size: 1.35rem; font-weight: 700;
+  background: var(--blue-soft); color: var(--blue-dark); padding: 6px 12px; border-radius: 8px;
+}
