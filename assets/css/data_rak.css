@@ -1,1 +1,4 @@
 /* Style khusus page: Data Rak */
+.rak-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kode-preview { margin: 0; color: var(--ink-2); }
+.kode-preview code { font-size: 1rem; }
