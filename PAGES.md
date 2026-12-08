@@ -17,7 +17,16 @@ Isi kolom "Penanggung Jawab" dengan nama anggota tim.
 | 10 | Laporan | `pages/laporan.php` | _(isi nama)_ | Admin, Atasan |
 | 11 | Manajemen Pengguna | `pages/pengguna.php` | _(isi nama)_ | Admin |
 
-**Peran pengguna** (sesuai Design Thinking Canvas): Staf gudang, Karyawan pengambil barang, Admin stok, Atasan/Manajer.
+**Peran pengguna** (sesuai Design Thinking Canvas) dan role di kode:
+
+| Peran di canvas | Role di kode |
+|---|---|
+| Karyawan gudang | `staf` |
+| Karyawan baru | `staf` (aksesnya sama dengan karyawan gudang) |
+| Admin gudang | `admin` |
+| Atasan / manajer | `atasan` |
+
+Akun contoh dari `database/schema.sql`: `admin`/`admin123`, `staf`/`staf123`, `atasan`/`atasan123`.
 
 ---
 
