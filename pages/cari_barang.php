@@ -16,7 +16,7 @@ function cariBarang(PDO $pdo, string $keyword): array
             b.id,
             b.nama_barang,
             b.kode_barcode,
-            b.stok,
+            CASE WHEN p.id IS NULL THEN b.stok ELSE p.jumlah END AS stok, -- jumlah di rak tsb
             r.zona,
             r.baris,
             r.level
