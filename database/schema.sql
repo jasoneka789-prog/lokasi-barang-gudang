@@ -45,6 +45,7 @@ CREATE TABLE barang (
   nama_barang   VARCHAR(150) NOT NULL,
   kategori      VARCHAR(50)  NULL,
   satuan        VARCHAR(20)  NOT NULL DEFAULT 'pcs',
+  berat_standar DECIMAL(10,2) NULL,                -- kg per satuan, untuk isi otomatis berat
   stok          INT          NOT NULL DEFAULT 0,
   stok_minimum  INT          NOT NULL DEFAULT 5,   -- di bawah ini = stok menipis
   created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -74,10 +75,12 @@ CREATE TABLE penempatan (
   barang_id   INT UNSIGNED NOT NULL,
   rak_id      INT UNSIGNED NOT NULL,
   jumlah      INT          NOT NULL DEFAULT 0,
+  updated_by  INT UNSIGNED NULL,                   -- siapa yang terakhir mengubah
   updated_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY uq_barang_rak (barang_id, rak_id),
   CONSTRAINT fk_penempatan_barang FOREIGN KEY (barang_id) REFERENCES barang(id) ON DELETE CASCADE,
-  CONSTRAINT fk_penempatan_rak    FOREIGN KEY (rak_id)    REFERENCES rak(id)    ON DELETE RESTRICT
+  CONSTRAINT fk_penempatan_rak    FOREIGN KEY (rak_id)    REFERENCES rak(id)    ON DELETE RESTRICT,
+  CONSTRAINT fk_penempatan_user   FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
@@ -118,30 +121,30 @@ INSERT INTO rak (id, kode_rak, zona, baris, level, keterangan) VALUES
 (7, 'C-01-1', 'C', '01', '1', 'Barang berat, lantai bawah'),
 (8, 'C-01-2', 'C', '01', '2', 'Cadangan');
 
-INSERT INTO barang (id, kode_barcode, nama_barang, kategori, satuan, stok, stok_minimum) VALUES
-(1,  '8991001000011', 'Beras 25 kg',          'Sembako',    'karung',  12, 5),
-(2,  '8991001000028', 'Gula Pasir 1 kg',      'Sembako',    'pack',    40, 10),
-(3,  '8991001000035', 'Tepung Terigu 1 kg',   'Sembako',    'pack',    25, 10),
-(4,  '8991001000042', 'Minyak Goreng 2 L',    'Sembako',    'botol',   30, 10),
-(5,  '8991001000059', 'Sabun Cair 5 L',       'Kebersihan', 'galon',    4, 5),
-(6,  '8991001000066', 'Tisu Gulung',          'Kebersihan', 'pack',    60, 20),
-(7,  '8991001000073', 'Kertas HVS A4',        'Alat Tulis', 'rim',     15, 5),
-(8,  '8991001000080', 'Pulpen Hitam',         'Alat Tulis', 'box',      8, 3),
-(9,  '8991001000097', 'Semen 50 kg',          'Bangunan',   'sak',     20, 5),
-(10, '8991001000103', 'Cat Tembok Putih 5 kg','Bangunan',   'kaleng',   2, 3);
+INSERT INTO barang (id, kode_barcode, nama_barang, kategori, satuan, berat_standar, stok, stok_minimum) VALUES
+(1,  '8991001000011', 'Beras 25 kg',          'Sembako',    'karung',  25.00, 12, 5),
+(2,  '8991001000028', 'Gula Pasir 1 kg',      'Sembako',    'pack',     1.00, 40, 10),
+(3,  '8991001000035', 'Tepung Terigu 1 kg',   'Sembako',    'pack',     1.00, 25, 10),
+(4,  '8991001000042', 'Minyak Goreng 2 L',    'Sembako',    'botol',    1.85, 30, 10),
+(5,  '8991001000059', 'Sabun Cair 5 L',       'Kebersihan', 'galon',    5.00,  4, 5),
+(6,  '8991001000066', 'Tisu Gulung',          'Kebersihan', 'pack',     0.80, 60, 20),
+(7,  '8991001000073', 'Kertas HVS A4',        'Alat Tulis', 'rim',      2.50, 15, 5),
+(8,  '8991001000080', 'Pulpen Hitam',         'Alat Tulis', 'box',      0.30,  8, 3),
+(9,  '8991001000097', 'Semen 50 kg',          'Bangunan',   'sak',     50.00, 20, 5),
+(10, '8991001000103', 'Cat Tembok Putih 5 kg','Bangunan',   'kaleng',   5.00,  2, 3);
 
 -- Jumlah per rak dijumlahkan = stok di tabel barang
-INSERT INTO penempatan (barang_id, rak_id, jumlah) VALUES
-(1, 1, 8), (1, 7, 4),      -- Beras di 2 rak
-(2, 2, 40),
-(3, 2, 25),
-(4, 3, 30),
-(5, 4, 4),
-(6, 5, 60),
-(7, 6, 15),
-(8, 6, 8),
-(9, 7, 16), (9, 8, 4),     -- Semen di 2 rak
-(10, 8, 2);
+INSERT INTO penempatan (barang_id, rak_id, jumlah, updated_by) VALUES
+(1, 1, 8, 1), (1, 7, 4, 1),      -- Beras di 2 rak
+(2, 2, 40, 1),
+(3, 2, 25, 1),
+(4, 3, 30, 1),
+(5, 4, 4, 1),
+(6, 5, 60, 1),
+(7, 6, 15, 1),
+(8, 6, 8, 1),
+(9, 7, 16, 1), (9, 8, 4, 1),     -- Semen di 2 rak
+(10, 8, 2, 1);
 
 INSERT INTO transaksi (barang_id, rak_id, tipe, jumlah, berat, user_id, keterangan, waktu) VALUES
 (1, 1, 'masuk',  10, 250.00, 2, 'Surat jalan SJ-101', NOW() - INTERVAL 6 DAY),
