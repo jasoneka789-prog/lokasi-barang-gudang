@@ -18,6 +18,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ev.key === 'Escape') setOpen(false);
   });
 
+  // Kotak "Cara pakai": ingat kalau sudah disembunyikan (per halaman, per browser)
+  document.querySelectorAll('details[data-cara-pakai]').forEach((box) => {
+    const key = 'cara-pakai-' + box.dataset.caraPakai;
+    try { if (localStorage.getItem(key) === 'tutup') box.open = false; } catch (e) { /* storage tidak tersedia */ }
+    box.addEventListener('toggle', () => {
+      try { localStorage.setItem(key, box.open ? 'buka' : 'tutup'); } catch (e) { /* abaikan */ }
+    });
+    const tutup = box.querySelector('[data-cara-pakai-tutup]');
+    if (tutup) tutup.addEventListener('click', () => { box.open = false; });
+  });
+
   // <form data-confirm="Yakin hapus?"> : minta konfirmasi sebelum dikirim
   document.querySelectorAll('form[data-confirm]').forEach((form) => {
     form.addEventListener('submit', (ev) => {

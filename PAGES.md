@@ -16,6 +16,7 @@ Isi kolom "Penanggung Jawab" dengan nama anggota tim.
 | 9 | Barang Keluar | `pages/barang_keluar.php` | _(isi nama)_ | Admin, Staf |
 | 10 | Laporan | `pages/laporan.php` | _(isi nama)_ | Admin, Atasan |
 | 11 | Manajemen Pengguna | `pages/pengguna.php` | _(isi nama)_ | Admin |
+| 12 | Panduan Pemakaian | `pages/panduan.php` | Lead | Semua |
 
 **Peran pengguna** (sesuai Design Thinking Canvas) dan role di kode:
 
@@ -189,6 +190,19 @@ Akun contoh dari `database/schema.sql`: `admin`/`admin123`, `staf`/`staf123`, `a
 - Aktifkan/nonaktifkan akun (tanpa hapus, agar riwayat transaksi tetap utuh)
 
 **Tabel:** `users`
+
+---
+
+## 12. Panduan Pemakaian: `pages/panduan.php`
+
+**Tujuan:** Membantu karyawan baru memakai aplikasi tanpa harus banyak bertanya.
+
+**Fungsi:**
+- Cara membaca kode rak (zona, baris, level) dengan gambar rak
+- Langkah setiap pekerjaan, hanya yang sesuai role pengguna
+- Aturan penting dan arti istilah (stok, penempatan, selisih)
+- Kotak "Cara pakai halaman ini" di Cari Barang, Scan, Barang Masuk, Barang Keluar, dan Penempatan (fungsi `render_cara_pakai()` di `includes/functions.php`)
+- Pengingat "Karyawan baru?" dan tombol pintas "Mau melakukan apa?" di Dashboard
 
 ---
 

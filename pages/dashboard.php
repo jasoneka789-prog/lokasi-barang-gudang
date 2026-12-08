@@ -38,6 +38,16 @@ $aktivitas = $pdo->query(
      LIMIT 5'
 )->fetchAll();
 
+// Tombol pintas sesuai role: [halaman, judul, penjelasan singkat]
+$pintas = array_values(array_filter([
+    ['cari_barang.php',   'Cari barang',      'Tahu letak barang di rak mana',          ['admin', 'staf', 'atasan']],
+    ['barang_keluar.php', 'Ambil barang',     'Catat setiap barang yang kamu ambil',    ['admin', 'staf']],
+    ['barang_masuk.php',  'Terima barang',    'Catat kiriman yang baru datang',         ['admin', 'staf']],
+    ['penempatan.php',    'Pindah barang',    'Catat barang yang dipindah ke rak lain', ['admin', 'staf']],
+    ['laporan.php',       'Lihat laporan',    'Stok, transaksi, dan selisih',           ['admin', 'atasan']],
+    ['scan_barcode.php',  'Scan barcode',     'Pakai scanner atau kamera HP',           ['atasan']],
+], fn($p) => in_array(current_role(), $p[3], true)));
+
 $page_title = 'Dashboard';
 $page_css   = 'dashboard';
 require_once __DIR__ . '/../includes/header.php';
@@ -54,6 +64,11 @@ require_once __DIR__ . '/../includes/sidebar.php';
 
   <?php render_flash(); ?>
 
+  <div class="alert alert-info welcome" id="welcome" role="note">
+    <strong>Karyawan baru?</strong> Baca <a href="panduan.php">Panduan Pemakaian</a> dulu: cara membaca kode rak dan langkah setiap pekerjaan.
+    <button type="button" class="link-btn" id="welcome-tutup">Tutup</button>
+  </div>
+
   <form class="card quick-search" method="get" action="cari_barang.php" role="search">
     <label for="quick-q" class="quick-search-label">Cari lokasi barang</label>
     <div class="quick-search-row">
@@ -62,6 +77,19 @@ require_once __DIR__ . '/../includes/sidebar.php';
     </div>
   </form>
 
+  <section aria-labelledby="pintas-title">
+    <h2 id="pintas-title" class="section-title">Mau melakukan apa?</h2>
+    <div class="pintas">
+      <?php foreach ($pintas as [$href, $judul, $ket]): ?>
+        <a class="pintas-item" href="<?= e($href) ?>">
+          <span class="pintas-judul"><?= e($judul) ?></span>
+          <span class="pintas-ket"><?= e($ket) ?></span>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <h2 class="section-title">Kondisi gudang hari ini</h2>
   <section class="stat-grid" aria-label="Statistik">
     <div class="stat">
       <div class="stat-value"><?= angka($totalBarang) ?></div>

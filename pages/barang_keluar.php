@@ -149,6 +149,13 @@ require_once __DIR__ . '/../includes/sidebar.php';
 
   <?php render_flash(); ?>
 
+  <?php render_cara_pakai('keluar', [
+      'Scan barcode barang yang kamu ambil, atau pilih dari daftar Barang.',
+      'Pilih rak tempat kamu mengambil. Hanya rak yang berisi barang ini yang muncul.',
+      'Isi jumlah dan keperluan (misal: kirim ke toko), lalu tekan Simpan.',
+      'Namamu dan jamnya tercatat otomatis. Setiap ambil barang wajib dicatat di sini.',
+    ]); ?>
+
   <div class="grid-form">
     <section class="card">
       <h2>Catat barang keluar</h2>

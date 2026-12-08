@@ -146,6 +146,13 @@ require_once __DIR__ . '/../includes/sidebar.php';
 
   <?php render_flash(); ?>
 
+  <?php render_cara_pakai('penempatan', [
+      'Pilih barang yang dipindah.',
+      'Pilih Dari (rak asal) dan Ke rak (rak tujuan).',
+      'Isi jumlah yang dipindah, lalu tekan Pindahkan.',
+      'Pindahkan barangnya secara fisik ke rak tujuan supaya sesuai catatan.',
+    ]); ?>
+
   <div class="grid-form">
     <section class="card">
       <h2>Pindahkan barang</h2>
