@@ -1,1 +1,17 @@
 /* Style khusus page: Laporan */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tabs a {
+  padding: 9px 14px; border-radius: 999px; text-decoration: none;
+  color: var(--ink-2); background: var(--white); border: 1px solid var(--line); font-weight: 600; font-size: 0.92rem;
+}
+.tabs a.is-active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.text-red { color: var(--red); }
+.print-only { display: none; }
+.laporan-table td { white-space: nowrap; }
+.laporan-table td:last-child { white-space: normal; }
+
+@media print {
+  .print-only { display: block; }
+  .laporan-table { font-size: 11px; }
+  .laporan-table td, .laporan-table th { padding: 4px 6px; }
+}
