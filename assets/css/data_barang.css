@@ -1,1 +1,3 @@
-/* Style khusus page: Data Barang */
+/* Style khusus page: Data Barang (komponen umum ada di main.css) */
+#form-barang { position: sticky; top: 16px; }
+@media (max-width: 900px) { #form-barang { position: static; } }
