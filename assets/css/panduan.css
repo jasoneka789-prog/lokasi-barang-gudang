@@ -1,0 +1,34 @@
+/* Style khusus page: Panduan Pemakaian */
+.panduan h2 { font-size: 1.15rem; }
+.kode-besar { font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); background: var(--blue-soft); }
+.kode-rak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.kode-part { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.kode-huruf {
+  flex: none; min-width: 52px; text-align: center;
+  font-family: ui-monospace, Consolas, monospace; font-size: 1.6rem; font-weight: 700;
+  color: var(--blue-dark); background: var(--blue-soft); border-radius: 8px; padding: 6px 8px;
+}
+.kode-arti { display: grid; gap: 2px; font-size: 0.92rem; color: var(--ink-2); }
+.kode-arti strong { color: var(--ink); font-size: 1rem; }
+@media (max-width: 760px) { .kode-rak { grid-template-columns: minmax(0, 1fr); } }
+
+.rak-gambar { display: grid; justify-items: center; gap: 6px; color: var(--ink-2); }
+.rak-gambar svg { width: 100%; max-width: 360px; height: auto; }
+.rak-target { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 2; }
+.rak-box { fill: #e2e8f0; stroke: #94a3b8; }
+.rak-lbl { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+.rak-lbl-strong { fill: var(--blue-dark); font-weight: 700; text-anchor: start; }
+
+.tugas-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.tugas { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; align-content: start; gap: 6px; }
+.tugas h3 { margin: 0; font-size: 1.02rem; }
+.tugas-kapan { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.tugas ol { margin: 4px 0 8px; padding-left: 20px; font-size: 0.93rem; }
+.tugas li { margin-bottom: 4px; }
+.tugas .btn { justify-self: start; }
+
+.aturan { margin: 0; padding-left: 20px; }
+.aturan li { margin-bottom: 8px; }
+.istilah { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; }
+.istilah dt { font-weight: 600; }
+.istilah dd { margin: 0; color: var(--ink-2); }

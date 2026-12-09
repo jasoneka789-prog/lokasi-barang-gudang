@@ -1,1 +1,2 @@
-/* Style khusus page: Penempatan Barang */
+/* Style khusus page: Penempatan Barang (komponen umum ada di main.css) */
+#ke_rak option:disabled { color: #94a3b8; }
