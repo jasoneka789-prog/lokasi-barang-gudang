@@ -18,7 +18,7 @@ $barangF   = int_input($_GET['barang'] ?? '');
 $userF     = int_input($_GET['pengambil'] ?? '');
 $tipeF     = in_array($_GET['tipe'] ?? '', ['masuk', 'keluar'], true) ? $_GET['tipe'] : '';
 $tahun     = int_input($_GET['tahun'] ?? '') ?? (int)substr(today_db(), 0, 4);
-
+$cari = trim((string)($_GET['cari'] ?? ''));
 $kolom = [];
 $baris = [];
 
@@ -35,6 +35,14 @@ if ($jenis === 'stok') {
         $selisih = (int)$r['stok'] - (int)$r['di_rak'];
         $status = $selisih !== 0 ? 'Selisih' : ((int)$r['stok'] <= (int)$r['stok_minimum'] ? 'Menipis' : 'Aman');
         $baris[] = [$r['kode_barcode'], $r['nama_barang'], (string)$r['kategori'], $r['satuan'], (int)$r['stok'], (int)$r['di_rak'], $selisih, (int)$r['stok_minimum'], $status];
+    }
+    if ($cari !== '') {
+        $needle = mb_strtolower($cari);
+        $baris = array_values(array_filter($baris, static function ($b) use ($needle) {
+            return str_contains(mb_strtolower((string)$b[0]), $needle)
+                || str_contains(mb_strtolower((string)$b[1]), $needle)
+                || str_contains(mb_strtolower((string)$b[2]), $needle);
+        }));
     }
 } elseif ($jenis === 'rak') {
     $kolom = ['Kode rak', 'Zona', 'Baris', 'Level', 'Barang', 'Jumlah', 'Satuan'];
@@ -55,6 +63,10 @@ if ($jenis === 'stok') {
     if ($barangF) { $where[] = 't.barang_id = :barang'; $params['barang'] = $barangF; }
     if ($userF)   { $where[] = 't.user_id = :uid';      $params['uid'] = $userF; }
     if ($tipeF)   { $where[] = 't.tipe = :tipe';        $params['tipe'] = $tipeF; }
+    if ($cari !== '') {
+        $where[] = '(b.kode_barcode LIKE :cari OR b.nama_barang LIKE :cari OR COALESCE(t.keterangan, \'\') LIKE :cari)';
+        $params['cari'] = '%' . $cari . '%';
+    }
     $stmt = $pdo->prepare(
         'SELECT t.waktu, t.tipe, b.kode_barcode, b.nama_barang, t.jumlah, b.satuan, t.berat, r.kode_rak, u.nama, t.keterangan
          FROM transaksi t
@@ -124,6 +136,31 @@ if ($jenis === 'stok') {
     ];
 }
 
+$totalBaris = [];
+if ($jenis === 'transaksi' && $baris) {
+    $totalBaris = [
+        'Total', // kolom 0: Waktu
+        '',      // kolom 1: Tipe
+        '',      // kolom 2: Kode barcode
+        '',      // kolom 3: Barang
+        array_sum(array_column($baris, 4)), // kolom 4: Jumlah
+        '',      // kolom 5: Satuan
+        array_sum(array_map(fn($b) => (float)($b[6] ?: 0), $baris)), // kolom 6: Berat (kg)
+        '',      // kolom 7: Rak
+        '',      // kolom 8: Petugas
+        '',      // kolom 9: Keterangan
+    ];
+} elseif ($jenis === 'bulanan' && $baris) {
+    $totalBaris = [
+        'Total Setahun',                    // kolom 0: Bulan
+        array_sum(array_column($baris, 1)), // kolom 1: Transaksi masuk
+        array_sum(array_column($baris, 2)), // kolom 2: Unit masuk
+        array_sum(array_column($baris, 3)), // kolom 3: Transaksi keluar
+        array_sum(array_column($baris, 4)), // kolom 4: Unit keluar
+        array_sum(array_column($baris, 5)), // kolom 5: Berat keluar (kg)
+    ];
+}
+
 $barangList = $pdo->query('SELECT id, nama_barang FROM barang ORDER BY nama_barang')->fetchAll();
 $userList   = $pdo->query('SELECT id, nama FROM users ORDER BY nama')->fetchAll();
 $numCols = ['Stok tercatat', 'Jumlah di rak', 'Selisih', 'Stok minimum', 'Jumlah', 'Berat (kg)', 'Transaksi masuk', 'Unit masuk', 'Transaksi keluar', 'Unit keluar', 'Berat keluar (kg)'];
@@ -154,7 +191,7 @@ require_once __DIR__ . '/../includes/sidebar.php';
   </nav>
 
   <section class="card">
-    <?php if ($jenis === 'transaksi'): ?>
+    <?php if ($jenis === 'transaksi'): ?>   
       <form class="toolbar" method="get">
         <input type="hidden" name="jenis" value="transaksi">
         <div class="field"><label for="dari">Dari</label><input class="input" type="date" id="dari" name="dari" value="<?= e($dari) ?>"></div>
@@ -185,7 +222,12 @@ require_once __DIR__ . '/../includes/sidebar.php';
             <?php endforeach; ?>
           </select>
         </div>
+        <div class="field">
+          <label for="cari">Cari barang / barcode</label>
+          <input class="input" type="search" id="cari" name="cari" value="<?= e($cari) ?>" placeholder="Nama, barcode, ket...">
+        </div>
         <button type="submit" class="btn btn-light">Tampilkan</button>
+        <a href="?jenis=transaksi" class="btn btn-light">Reset</a>
       </form>
       <p class="print-only">Periode <?= e(format_waktu($dari, false)) ?> s.d. <?= e(format_waktu($sampai, false)) ?></p>
     <?php elseif ($jenis === 'bulanan'): ?>
@@ -196,11 +238,21 @@ require_once __DIR__ . '/../includes/sidebar.php';
           <input class="input" type="number" id="tahun" name="tahun" min="2000" max="2100" value="<?= (int)$tahun ?>">
         </div>
         <button type="submit" class="btn btn-light">Tampilkan</button>
+        <a href="?jenis=bulanan" class="btn btn-light">Reset</a>
       </form>
       <p class="print-only">Tahun <?= (int)$tahun ?></p>
-    <?php elseif ($jenis === 'stok'): ?>
-      <p class="small muted">"Selisih" = stok tercatat berbeda dengan total isi rak. Periksa ke gudang lalu rapikan lewat Penempatan Barang.</p>
-    <?php endif; ?>
+      <?php elseif ($jenis === 'stok'): ?>
+          <form class="toolbar" method="get">
+            <input type="hidden" name="jenis" value="stok">
+            <div class="field">
+              <label for="cari-stok">Cari barang / barcode</label>
+              <input class="input" type="search" id="cari-stok" name="cari" value="<?= e($cari) ?>" placeholder="Nama, barcode, kategori...">
+            </div>
+            <button type="submit" class="btn btn-light">Cari</button>
+            <a href="?jenis=stok" class="btn btn-light">Reset</a>
+          </form>
+          <p class="small muted">"Selisih" = stok tercatat berbeda dengan total isi rak. Periksa ke gudang lalu rapikan lewat Penempatan Barang.</p>
+        <?php endif; ?>
 
     <?php if ($ringkasan): ?>
       <div class="stat-grid">
@@ -243,6 +295,24 @@ require_once __DIR__ . '/../includes/sidebar.php';
             </tr>
           <?php endforeach; ?>
         </tbody>
+        <?php if ($totalBaris): ?>
+          <tfoot>
+            <tr>
+              <?php foreach ($totalBaris as $i => $val): ?>
+                <?php $k = $kolom[$i]; $isNum = in_array($k, $numCols, true); ?>
+                <th<?= $isNum ? ' class="num"' : '' ?>>
+                  <?php if ($val === ''): ?>
+                    &nbsp;
+                  <?php elseif ($isNum): ?>
+                    <?= angka($val, is_float($val) ? 2 : 0) ?>
+                  <?php else: ?>
+                    <?= e($val) ?>
+                  <?php endif; ?>
+                </th>
+              <?php endforeach; ?>
+            </tr>
+          </tfoot>
+        <?php endif; ?>
       </table>
     </div>
   </section>
