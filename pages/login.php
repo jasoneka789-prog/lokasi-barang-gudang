@@ -45,6 +45,11 @@ if ($lockUntil > 0 && $lockUntil <= $now) {
     unset($_SESSION['login_lock_until']);
     $lockUntil = 0;
 }
+// Kunci juga per alamat IP (tidak bisa diakali dengan menghapus cookie)
+$ipLock = login_throttle_remaining();
+if ($ipLock > 0) {
+    $lockUntil = max($lockUntil, $now + $ipLock);
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -71,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password_hash'])) {
+            login_throttle_reset();
             unset($_SESSION['login_attempts'], $_SESSION['login_lock_until'], $_SESSION['csrf_token']);
             session_regenerate_id(true);
             $_SESSION['user_id'] = (int)$user['id'];
@@ -79,8 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect('dashboard.php');
         }
 
+        $ipLockBaru = login_throttle_fail($maxAttempts, $lockSeconds);
         $attempts = (int)($_SESSION['login_attempts'] ?? 0) + 1;
-        if ($attempts >= $maxAttempts) {
+        if ($attempts >= $maxAttempts || $ipLockBaru > 0) {
             $_SESSION['login_attempts']   = 0;
             $_SESSION['login_lock_until'] = $now + $lockSeconds;
             $error = "Terlalu banyak percobaan login gagal. Coba lagi dalam {$lockSeconds} detik.";

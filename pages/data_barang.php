@@ -63,7 +63,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($form['berat_standar'] !== '' && $berat === null) {
         $errors[] = 'Berat per satuan harus berupa angka, misalnya 25 atau 1,5.';
     }
-    if ($minimum === null) {
+    if ($berat !== null && $berat > MAX_BERAT) {
+        $errors[] = 'Berat per satuan terlalu besar.';
+    }
+    if ($minimum === null || $minimum > MAX_JUMLAH) {
         $errors[] = 'Stok minimum harus angka bulat 0 atau lebih.';
     }
 
