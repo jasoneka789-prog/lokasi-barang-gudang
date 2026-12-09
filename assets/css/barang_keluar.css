@@ -1,1 +1,3 @@
-/* Style khusus page: Barang Keluar */
+/* Style khusus page: Barang Keluar (komponen umum ada di main.css) */
+#scan { border-style: dashed; }
+#jumlah:user-invalid { border-color: var(--red); }
