@@ -2,15 +2,34 @@
 // Page: Login
 // Penanggung jawab: Lead
 // Fungsi: lihat PAGES.md
-session_start();
+
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    $isHttps      = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $cookieParams = session_get_cookie_params();
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => $cookieParams['path'],
+        'domain'   => $cookieParams['domain'],
+        'secure'   => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
+require_once __DIR__ . '/../includes/functions.php';
+
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('X-Frame-Options: SAMEORIGIN');
+header('X-Content-Type-Options: nosniff');
 
 if (isset($_SESSION['user_id'])) {
-    header('Location: dashboard.php');
-    exit;
+    redirect('dashboard.php');
 }
 
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../includes/functions.php';
 
 $page_title = 'Login - Gudang Locator';
 $app_name   = 'Gudang Locator';
@@ -18,11 +37,28 @@ $app_desc   = 'Pencarian Lokasi Barang di Rak Gudang';
 $username   = '';
 $error      = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
+$maxAttempts = 5;
+$lockSeconds = 30;
+$now         = time();
+$lockUntil   = (int)($_SESSION['login_lock_until'] ?? 0);
+if ($lockUntil > 0 && $lockUntil <= $now) {
+    unset($_SESSION['login_lock_until']);
+    $lockUntil = 0;
+}
 
-    if ($username === '' || $password === '') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+
+    $username = trim((string)($_POST['username'] ?? ''));
+    $password = (string)($_POST['password'] ?? '');
+    $usernameLen = function_exists('mb_strlen') ? mb_strlen($username, 'UTF-8') : strlen($username);
+
+    if ($lockUntil > $now) {
+        $sisaDetik = $lockUntil - $now;
+        $error = "Terlalu banyak percobaan login gagal. Coba lagi dalam {$sisaDetik} detik.";
+    } elseif ($username === '' || $password === '') {
+        $error = 'Username dan password wajib diisi';
+    } elseif ($usernameLen > 50 || strlen($password) > 255) {
         $error = 'Username atau password salah';
     } else {
         $stmt = $pdo->prepare(
@@ -35,15 +71,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password_hash'])) {
+            unset($_SESSION['login_attempts'], $_SESSION['login_lock_until'], $_SESSION['csrf_token']);
             session_regenerate_id(true);
-            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_id'] = (int)$user['id'];
             $_SESSION['nama']    = $user['nama'];
             $_SESSION['role']    = $user['role'];
-            header('Location: dashboard.php');
-            exit;
+            redirect('dashboard.php');
         }
 
-        $error = 'Username atau password salah';
+        $attempts = (int)($_SESSION['login_attempts'] ?? 0) + 1;
+        if ($attempts >= $maxAttempts) {
+            $_SESSION['login_attempts']   = 0;
+            $_SESSION['login_lock_until'] = $now + $lockSeconds;
+            $error = "Terlalu banyak percobaan login gagal. Coba lagi dalam {$lockSeconds} detik.";
+        } else {
+            $_SESSION['login_attempts'] = $attempts;
+            $error = 'Username atau password salah';
+        }
     }
 }
 ?>
@@ -56,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/login.css">
 </head>
-<body>
+<body class="login-standalone">
   <main class="login-page">
     <section class="login-card" aria-labelledby="login-title">
       <header class="login-header">
@@ -71,13 +115,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p class="login-subtitle"><?= e($app_desc) ?></p>
       </header>
 
+      <?php render_flash(); ?>
+
       <?php if ($error !== ''): ?>
-        <div class="alert-error" role="alert">
-          <?= e($error) ?>
+        <div id="login-error" class="alert alert-error login-alert" role="alert">
+          <svg class="login-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span><?= e($error) ?></span>
         </div>
       <?php endif; ?>
 
-      <form method="POST" action="" class="login-form">
+      <form method="POST" action="login.php" class="login-form">
+        <?= csrf_field() ?>
+
         <div class="form-group">
           <label for="username"><?= e('Username') ?></label>
           <input
@@ -87,8 +140,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             value="<?= e($username) ?>"
             placeholder="Masukkan username"
             autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="50"
+            <?= $error !== '' ? 'aria-invalid="true" aria-describedby="login-error"' : '' ?>
             required
-            autofocus
+            <?= $username === '' ? 'autofocus' : '' ?>
           >
         </div>
 
@@ -101,7 +158,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               name="password"
               placeholder="Masukkan password"
               autocomplete="current-password"
+              maxlength="255"
+              <?= $error !== '' ? 'aria-invalid="true" aria-describedby="login-error"' : '' ?>
               required
+              <?= $username !== '' ? 'autofocus' : '' ?>
             >
             <button
               type="button"
