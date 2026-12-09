@@ -74,6 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!$jumlah || $jumlah < 1) {
         $errors[] = 'Jumlah minimal 1.';
+    } elseif ($jumlah > MAX_JUMLAH) {
+        $errors[] = 'Jumlah terlalu besar.';
     } elseif ($tersedia > 0 && $jumlah > $tersedia) {
         $errors[] = 'Jumlah melebihi yang tersedia (' . $tersedia . ').';
     }

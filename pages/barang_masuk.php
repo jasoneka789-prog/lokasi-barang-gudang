@@ -40,7 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$barang) $errors[] = 'Pilih barang yang masuk.';
     if (!$rak) $errors[] = 'Pilih rak tujuan penyimpanan.';
     if (!$jumlah || $jumlah < 1) $errors[] = 'Jumlah minimal 1.';
+    elseif ($jumlah > MAX_JUMLAH) $errors[] = 'Jumlah terlalu besar (maksimal ' . angka(MAX_JUMLAH) . ').';
     if ($form['berat'] !== '' && $berat === null) $errors[] = 'Berat harus berupa angka (kg).';
+    elseif ($berat !== null && $berat > MAX_BERAT) $errors[] = 'Berat terlalu besar.';
     if ($waktu === null) $errors[] = 'Tanggal dan jam tidak valid.';
     if ($waktu !== null && $waktu > now_db()) $errors[] = 'Tanggal tidak boleh di masa depan.';
     if (mb_strlen($form['keterangan']) > 255) $errors[] = 'Keterangan maksimal 255 karakter.';

@@ -40,10 +40,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$barangId) $errors[] = 'Pilih barang yang diambil.';
     elseif (!$posisi || (int)$posisi['di_rak'] < 1) $errors[] = 'Pilih rak asal yang berisi barang ini.';
     if (!$jumlah || $jumlah < 1) $errors[] = 'Jumlah minimal 1.';
+    elseif ($jumlah > MAX_JUMLAH) $errors[] = 'Jumlah terlalu besar (maksimal ' . angka(MAX_JUMLAH) . ').';
     elseif ($posisi && $jumlah > (int)$posisi['di_rak']) {
         $errors[] = 'Jumlah melebihi isi rak ' . $posisi['kode_rak'] . ' (tersisa ' . $posisi['di_rak'] . ' ' . $posisi['satuan'] . ').';
     }
     if ($form['berat'] !== '' && $berat === null) $errors[] = 'Berat harus berupa angka (kg).';
+    elseif ($berat !== null && $berat > MAX_BERAT) $errors[] = 'Berat terlalu besar.';
     if ($form['keterangan'] === '') $errors[] = 'Isi keperluan pengambilan, misalnya "kirim ke toko".';
     elseif (mb_strlen($form['keterangan']) > 255) $errors[] = 'Keperluan maksimal 255 karakter.';
 

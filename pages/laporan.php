@@ -64,8 +64,12 @@ if ($jenis === 'stok') {
     if ($userF)   { $where[] = 't.user_id = :uid';      $params['uid'] = $userF; }
     if ($tipeF)   { $where[] = 't.tipe = :tipe';        $params['tipe'] = $tipeF; }
     if ($cari !== '') {
-        $where[] = '(b.kode_barcode LIKE :cari OR b.nama_barang LIKE :cari OR COALESCE(t.keterangan, \'\') LIKE :cari)';
-        $params['cari'] = '%' . $cari . '%';
+        // Tiap placeholder dipakai sekali, dan tanda % _ dari input diperlakukan sebagai huruf biasa
+        $where[] = "(b.kode_barcode LIKE :cari1 ESCAPE '!' OR b.nama_barang LIKE :cari2 ESCAPE '!' OR COALESCE(t.keterangan, '') LIKE :cari3 ESCAPE '!')";
+        $likeCari = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $cari) . '%';
+        $params['cari1'] = $likeCari;
+        $params['cari2'] = $likeCari;
+        $params['cari3'] = $likeCari;
     }
     $stmt = $pdo->prepare(
         'SELECT t.waktu, t.tipe, b.kode_barcode, b.nama_barang, t.jumlah, b.satuan, t.berat, r.kode_rak, u.nama, t.keterangan
