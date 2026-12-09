@@ -12,6 +12,9 @@ composer.phar
 # ===== Upload & file hasil generate =====
 /uploads/*
 !/uploads/.gitkeep
+/assets/uploads/barang/*
+!/assets/uploads/barang/.gitkeep
+!/assets/uploads/barang/.htaccess
 /exports/*
 !/exports/.gitkeep
 

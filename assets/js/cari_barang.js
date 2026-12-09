@@ -80,7 +80,11 @@
       const tdNama = document.createElement('td');
       tdNama.dataset.label = 'Nama Barang';
       tdNama.className = 'cell-nama';
-      tdNama.textContent = item.nama_barang ?? '';
+      const link = document.createElement('a');
+      link.href = `barang_detail.php?id=${encodeURIComponent(item.id ?? '')}`;
+      link.textContent = item.nama_barang ?? '';
+      link.title = 'Lihat detail, foto, dan peta lokasi';
+      tdNama.appendChild(link);
 
       const tdBarcode = document.createElement('td');
       tdBarcode.dataset.label = 'Kode Barcode';

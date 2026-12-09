@@ -181,7 +181,7 @@ require_once __DIR__ . '/../includes/sidebar.php';
             <tbody>
               <?php foreach ($menipis as $b): ?>
                 <tr>
-                  <td data-label="Barang"><strong><?= e($b['nama_barang']) ?></strong><br><span class="small muted"><?= e($b['kode_barcode']) ?></span></td>
+                  <td data-label="Barang"><a href="barang_detail.php?id=<?= (int)$b['id'] ?>"><strong><?= e($b['nama_barang']) ?></strong></a><br><span class="small muted"><?= e($b['kode_barcode']) ?></span></td>
                   <td data-label="Stok" class="num"><span class="badge <?= (int)$b['stok'] === 0 ? 'badge-red' : 'badge-amber' ?>"><?= angka($b['stok']) ?> <?= e($b['satuan']) ?></span></td>
                   <td data-label="Min" class="num"><?= angka($b['stok_minimum']) ?></td>
                 </tr>

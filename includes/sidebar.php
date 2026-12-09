@@ -51,3 +51,6 @@ $current_page = basename($_SERVER['SCRIPT_NAME']);
   </div>
 </nav>
 <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<?php
+// Hapus variabel bantu menu supaya tidak menimpa variabel di halaman (misal $label, $file, $icon).
+unset($menu, $file, $label, $menu_roles, $icon, $current_page);

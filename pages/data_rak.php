@@ -144,6 +144,7 @@ require_once __DIR__ . '/../includes/sidebar.php';
       <h1>Data Rak</h1>
       <p>Kode rak dibuat otomatis: <code>A-02-3</code> = zona A, baris 02, level 3.</p>
     </div>
+    <a href="cetak_label.php?jenis=rak&amp;semua=1&amp;ukuran=besar" class="btn btn-light" target="_blank">Cetak label semua rak</a>
   </header>
 
   <?php render_flash(); ?>
