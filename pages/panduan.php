@@ -66,7 +66,9 @@ $tugas = [
         'Menambah barang atau rak baru',
         'Saat ada jenis barang baru atau rak baru di gudang.',
         [
-            'Barang baru: buka Data Barang, isi kode barcode, nama, satuan, lalu Tambah barang. Stok diisi lewat Barang Masuk.',
+            'Barang baru: buka Data Barang, isi kode barcode (atau tekan Buat otomatis), nama, satuan, dan foto, lalu Tambah barang. Stok diisi lewat Barang Masuk.',
+            'Banyak barang sekaligus: pakai Import Excel/CSV di bagian bawah Data Barang.',
+            'Barang tanpa barcode: centang barangnya lalu Cetak label terpilih, tempel labelnya di barang.',
             'Rak baru: buka Data Rak, isi zona, baris, dan level. Kode rak dibuat otomatis.',
         ],
         'data_barang.php', ['admin'],

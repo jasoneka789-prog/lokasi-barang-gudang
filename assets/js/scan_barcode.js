@@ -211,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ${lokasiHtml}
 
         <div class="btn-group">
+          <a class="btn btn-light" href="barang_detail.php?id=${encodeURIComponent(b.id)}">Detail &amp; peta lokasi</a>
           <a class="btn btn-light" href="cari_barang.php?q=${encodeURIComponent(b.kode_barcode)}">Lihat di Cari Barang</a>
           ${txButtons}
         </div>

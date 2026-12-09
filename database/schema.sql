@@ -46,6 +46,7 @@ CREATE TABLE barang (
   kategori      VARCHAR(50)  NULL,
   satuan        VARCHAR(20)  NOT NULL DEFAULT 'pcs',
   berat_standar DECIMAL(10,2) NULL,                -- kg per satuan, untuk isi otomatis berat
+  foto          VARCHAR(255) NULL,                -- nama file di assets/uploads/barang/
   stok          INT          NOT NULL DEFAULT 0,
   stok_minimum  INT          NOT NULL DEFAULT 5,   -- di bawah ini = stok menipis
   created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,

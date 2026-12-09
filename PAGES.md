@@ -17,6 +17,8 @@ Isi kolom "Penanggung Jawab" dengan nama anggota tim.
 | 10 | Laporan | `pages/laporan.php` | _(isi nama)_ | Admin, Atasan |
 | 11 | Manajemen Pengguna | `pages/pengguna.php` | _(isi nama)_ | Admin |
 | 12 | Panduan Pemakaian | `pages/panduan.php` | Lead | Semua |
+| 13 | Detail Barang | `pages/barang_detail.php` | Lead | Semua |
+| 14 | Cetak Label | `pages/cetak_label.php` | Lead | Admin, Staf |
 
 **Peran pengguna** (sesuai Design Thinking Canvas) dan role di kode:
 
@@ -203,6 +205,31 @@ Akun contoh dari `database/schema.sql`: `admin`/`admin123`, `staf`/`staf123`, `a
 - Aturan penting dan arti istilah (stok, penempatan, selisih)
 - Kotak "Cara pakai halaman ini" di Cari Barang, Scan, Barang Masuk, Barang Keluar, dan Penempatan (fungsi `render_cara_pakai()` di `includes/functions.php`)
 - Pengingat "Karyawan baru?" dan tombol pintas "Mau melakukan apa?" di Dashboard
+
+---
+
+## 13. Detail Barang: `pages/barang_detail.php`
+
+**Tujuan:** Satu halaman berisi semua info satu barang.
+
+**Fungsi:**
+- Foto, kode, kategori, stok, stok minimum, berat per satuan, gambar barcode
+- Daftar rak tempat barang disimpan + **peta rak per zona** (A, B, C, ...) dengan rak yang berisi barang diberi warna
+- 20 riwayat masuk/keluar terakhir
+- Dibuka dari Data Barang, Cari Barang, Scan Barcode, dan Dashboard
+
+---
+
+## 14. Cetak Label: `pages/cetak_label.php`
+
+**Tujuan:** Barang/rak yang belum punya barcode bisa ditempeli label yang bisa di-scan.
+
+**Fungsi:**
+- Label barang (pilih di Data Barang) atau label rak (tombol di Data Rak)
+- Ukuran kecil/sedang/besar dan jumlah salinan, siap cetak A4
+- Barcode Code 128 / EAN-13 dibuat di `includes/barcode.php` tanpa library tambahan
+
+**Data Barang juga ditambah:** foto barang (`assets/uploads/barang/`, kolom `barang.foto`), tombol kode barcode otomatis, filter kategori & urutan, serta import dari Excel/CSV (template di `assets/template_import_barang.csv`).
 
 ---
 
