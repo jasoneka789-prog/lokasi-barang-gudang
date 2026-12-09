@@ -1,2 +1,9 @@
 /* Style khusus page: Penempatan Barang (komponen umum ada di main.css) */
+#form-penempatan { position: sticky; top: 16px; }
+#scan { border-style: dashed; }
+#jumlah:user-invalid { border-color: var(--red); }
 #ke_rak option:disabled { color: #94a3b8; }
+
+@media (max-width: 900px) {
+  #form-penempatan { position: static; }
+}
